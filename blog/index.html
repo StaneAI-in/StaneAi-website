@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Yjxmh/v+Zhi3tA4Xr7wC69kuYc7dh7YuIu8SZrC0FWc='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PMhcO7RBOPNZnoK7igdYetEaJcYoKv/3IIK7f6uQBPg='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#07080d">
-  <meta name="description" content="Practical guides from StaneAI on mobile app development, AI automation, AI chatbots and building useful software products.">
-  <title>StaneAI Blog — Mobile Apps, AI Automation &amp; Chatbots</title>
+  <meta name="description" content="Plan an app launch, compare development costs or choose a first AI workflow. Read StaneAI’s guides for founders and teams building software in India.">
+  <title>Mobile App Development &amp; AI Guides for Businesses | StaneAI</title>
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://staneai.in/blog/">
   <link rel="alternate" type="application/rss+xml" title="StaneAI Blog" href="https://staneai.in/blog/feed.xml">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="StaneAI">
-  <meta property="og:title" content="StaneAI Blog — Mobile Apps, AI Automation &amp; Chatbots">
-  <meta property="og:description" content="Practical guides from StaneAI on mobile app development, AI automation, AI chatbots and building useful software products.">
+  <meta property="og:title" content="Mobile App Development &amp; AI Guides for Businesses | StaneAI">
+  <meta property="og:description" content="Plan an app launch, compare development costs or choose a first AI workflow. Read StaneAI’s guides for founders and teams building software in India.">
   <meta property="og:url" content="https://staneai.in/blog/">
   <meta property="og:image" content="https://staneai.in/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -27,14 +29,16 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=2">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <script>if(window.self!==window.top){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}try{if(!/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|whatsapp|telegram/i.test(navigator.userAgent)&&!sessionStorage.getItem("intro-seen")){var d=document.documentElement;d.classList.add("intro-pending");window.__introFailsafe=setTimeout(function(){d.classList.remove("intro-pending","intro-prepaint","intro-reveal");var e=document.getElementById("intro");if(e)e.remove()},8000)}}catch(e){}try{var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap";document.head.appendChild(f)}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=29">
-  <script src="/script.js?v=15" defer></script>
-  <script src="/intro.js?v=26" defer></script>
-  <script src="/fx.js?v=4" defer></script>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.style.display = "none";
+      try { window.top.location.replace(window.location.href); } catch (e) {}
+    }
+  </script>
+  <link rel="stylesheet" href="/style.css?v=30">
+  <script src="/script.js?v=16" defer></script>
+  <script src="/fx.js?v=5" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,102 +53,126 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/mobile-app-development-guide-india/#article",
           "headline": "Mobile app development in India: the complete guide for businesses",
           "url": "https://staneai.in/blog/mobile-app-development-guide-india/",
           "datePublished": "2026-11-27"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/ai-for-business-guide-india/#article",
           "headline": "AI for business: the complete guide for Indian companies",
           "url": "https://staneai.in/blog/ai-for-business-guide-india/",
           "datePublished": "2026-11-27"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/add-ai-features-to-mobile-app/#article",
+          "headline": "How to add AI features to your mobile app: a practical guide",
+          "url": "https://staneai.in/blog/add-ai-features-to-mobile-app/",
+          "datePublished": "2026-12-05"
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/mobile-app-development-brief/#article",
           "headline": "How to write a mobile app development brief",
           "url": "https://staneai.in/blog/mobile-app-development-brief/",
           "datePublished": "2026-12-02"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/app-maintenance-cost-india/#article",
           "headline": "App maintenance cost in India: what to budget after launch",
           "url": "https://staneai.in/blog/app-maintenance-cost-india/",
           "datePublished": "2026-11-28"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/hire-app-developers-india/#article",
           "headline": "Hiring an app development team in India: a guide for US startups",
           "url": "https://staneai.in/blog/hire-app-developers-india/",
           "datePublished": "2026-11-27"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/publish-app-google-play-app-store/#article",
           "headline": "How to publish your app on Google Play and the App Store",
           "url": "https://staneai.in/blog/publish-app-google-play-app-store/",
           "datePublished": "2026-11-27"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/website-vs-mobile-app/#article",
           "headline": "Website or mobile app: which does your business need first?",
           "url": "https://staneai.in/blog/website-vs-mobile-app/",
           "datePublished": "2026-11-27"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/whatsapp-chatbot-for-business/#article",
           "headline": "WhatsApp chatbot for business: a practical guide for Indian companies",
           "url": "https://staneai.in/blog/whatsapp-chatbot-for-business/",
           "datePublished": "2026-11-27"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/what-is-an-mvp/#article",
           "headline": "What is an MVP? How to plan the first version of your app",
           "url": "https://staneai.in/blog/what-is-an-mvp/",
           "datePublished": "2026-11-27"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/flutter-vs-react-native/#article",
           "headline": "Flutter vs React Native: which should you choose for your app?",
           "url": "https://staneai.in/blog/flutter-vs-react-native/",
           "datePublished": "2026-11-24"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/how-long-to-build-a-mobile-app/#article",
           "headline": "How long does it take to build a mobile app? A realistic timeline",
           "url": "https://staneai.in/blog/how-long-to-build-a-mobile-app/",
           "datePublished": "2026-11-24"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/how-to-choose-ai-development-company/#article",
           "headline": "How to choose an AI development company: a practical checklist",
           "url": "https://staneai.in/blog/how-to-choose-ai-development-company/",
           "datePublished": "2026-11-21"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/custom-software-vs-off-the-shelf/#article",
           "headline": "Custom software vs off-the-shelf: which is right for your business?",
           "url": "https://staneai.in/blog/custom-software-vs-off-the-shelf/",
           "datePublished": "2026-11-21"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/mobile-app-development-cost-india/#article",
           "headline": "How much does it cost to build a mobile app in India?",
           "url": "https://staneai.in/blog/mobile-app-development-cost-india/",
           "datePublished": "2026-11-21"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/android-vs-ios-which-platform-first/#article",
           "headline": "Android vs iOS: which platform should you build your first app for?",
           "url": "https://staneai.in/blog/android-vs-ios-which-platform-first/",
           "datePublished": "2026-11-19"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/what-is-ai-workflow-automation/#article",
           "headline": "What is AI workflow automation? A practical guide for small businesses",
           "url": "https://staneai.in/blog/what-is-ai-workflow-automation/",
           "datePublished": "2026-11-19"
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://staneai.in/blog/ai-chatbot-for-business-guide/#article",
           "headline": "AI chatbot for business: how to plan one that actually helps customers",
           "url": "https://staneai.in/blog/ai-chatbot-for-business-guide/",
           "datePublished": "2026-11-19"
@@ -173,7 +201,7 @@
   </script>
 </head>
 <body>
-  <div class="intro" id="intro" data-logo="/assets/staneai-wordmark.webp" aria-hidden="true"><div class="intro-bg"></div><canvas class="intro-canvas"></canvas></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-noise" aria-hidden="true"></div>
   <div class="ambient ambient-one" aria-hidden="true"></div>
 
@@ -186,7 +214,7 @@
         <span></span><span></span>
       </button>
       <div class="nav-links" id="nav-links">
-        <a href="/#about">About</a>
+        <a href="/about/">About</a>
         <a href="/#services">What we do</a>
         <a href="/#products">Products</a>
         <a href="/blog/">Blog</a>
@@ -196,12 +224,12 @@
     </nav>
   </header>
 
-  <main class="legal container">
+  <main id="main-content" tabindex="-1" class="legal container">
     <div class="legal-wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Blog</span></nav>
       <div class="eyebrow"><span class="status-dot"></span> StaneAI blog</div>
-      <h1>Notes on building useful products</h1>
-      <p class="page-lead">Practical, plain-language guides on mobile apps, AI automation, chatbots and software — written by the StaneAI team.</p>
+      <h1>Mobile app development and AI guides for businesses</h1>
+      <p class="page-lead">Plan an app launch, compare native and cross-platform development, or find a workflow your team can automate. These guides are written by the <a href="/about/">StaneAI team</a>.</p>
       <ul class="post-list">
         <li class="post-card">
           <a href="/blog/mobile-app-development-guide-india/">
@@ -217,6 +245,14 @@
             <h2>AI for business: the complete guide for Indian companies</h2>
             <p>Where AI helps and where it does not, build vs buy, privacy, accuracy, costs, ROI and a step-by-step plan to start.</p>
             <span class="post-more">Read the guide <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="post-card">
+          <a href="/blog/add-ai-features-to-mobile-app/">
+            <time datetime="2026-12-05">5 December 2026</time>
+            <h2>How to add AI features to your mobile app</h2>
+            <p>Which AI features are worth adding to a mobile app, how they work behind the scenes, what they cost to run, and how to ship them safely.</p>
+            <span class="post-more">Read article <span aria-hidden="true">→</span></span>
           </a>
         </li>
         <li class="post-card">
@@ -349,7 +385,7 @@
       <p>Ideas into intelligent products.</p>
     </div>
     <nav class="container footer-nav" aria-label="Services and blog"><a href="/mobile-app-development/">Mobile App Development</a><a href="/ai-automation/">AI &amp; Workflow Automation</a><a href="/ai-chatbot-development/">AI Chatbot Development</a><a href="/software-development/">Software Development</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About StaneAI</a></nav>
-    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> StaneAI Private Limited. All rights reserved.</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a></nav><a href="#top">Back to top ↑</a><span>Built with curiosity.</span></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> StaneAI Innovation LLP. All rights reserved.</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a></nav><a href="#top">Back to top ↑</a><span>Built with curiosity.</span></div>
   </footer>
 </body>
 </html>
