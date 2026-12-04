@@ -23,9 +23,10 @@
     navItems.forEach((item) => item.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
     window.addEventListener("resize", () => { if (window.innerWidth > 700) closeMenu(); });
+    menuToggle.closest("nav").classList.add("has-menu");
   }
 
-  // Staggered reveal animations, with a fallback for older browsers.
+  // Start the animation as a section enters view. Its text is visible by default.
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries, currentObserver) => {
@@ -37,8 +38,6 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -25px 0px" });
     revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
   // Count-up stats animate only when their section becomes visible.
@@ -70,10 +69,31 @@
     counters.forEach(animateCounter);
   }
 
-  // Keep placeholder social URLs from jumping the page until real URLs are added.
-  document.querySelectorAll("[data-placeholder-link]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (link.getAttribute("href") === "#") event.preventDefault();
+  const intro = document.getElementById("intro");
+  if (!intro || location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try {
+    if (sessionStorage.getItem("intro-seen")) return;
+  } catch {
+    return;
+  }
+
+  // Fetch the optional logo animation after the page has loaded and the illustration is in view.
+  const loadIntro = () => {
+    const script = document.createElement("script");
+    script.src = intro.dataset.script;
+    script.fetchPriority = "low";
+    document.head.appendChild(script);
+  };
+  const watchIntro = () => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        loadIntro();
+      }
     });
-  });
+    observer.observe(intro.parentElement);
+  };
+  if (document.readyState === "complete") watchIntro();
+  else window.addEventListener("load", watchIntro, { once: true });
 })();

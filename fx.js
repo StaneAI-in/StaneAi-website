@@ -9,13 +9,6 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   root.classList.add("fx");
 
-  // Sections already on screen reveal underneath the intro, where nobody sees them: skip their
-  // blur so it doesn't compete with the intro's blast for the GPU.
-  if (root.classList.contains("intro-pending")) {
-    const vh = window.innerHeight;
-    document.querySelectorAll(".reveal").forEach((el) => { if (el.getBoundingClientRect().top < vh) el.classList.add("fx-noblur"); });
-  }
-
   // ---- Split headings into words (gradient text stays whole so its gradient keeps working) ----
   const splitWords = (el) => {
     let i = 0;
@@ -37,7 +30,7 @@
             frag.appendChild(w);
           });
           child.replaceWith(frag);
-        } else if (child.nodeType === 1 && child.tagName !== "BR" && !child.classList.contains("sr-only")) {
+        } else if (child.nodeType === 1 && child.tagName !== "BR") {
           if (child.classList.contains("gradient-text")) {
             const w = document.createElement("span");
             w.className = "fx-w";
@@ -57,32 +50,18 @@
     el.classList.add("fx-split");
   };
 
-  const hero = document.querySelector(".hero h1");
-  const heads = [...document.querySelectorAll("main h2")];
-  if (hero) { splitWords(hero); hero.classList.add("fx-hero"); }
-  heads.forEach(splitWords);
-
-  // Hero headline plays as soon as the intro hands over the page (or right away without an intro).
-  if (hero) {
-    const play = () => requestAnimationFrame(() => hero.classList.add("fx-in"));
-    if (root.classList.contains("intro-pending") && !root.classList.contains("intro-reveal")) {
-      const mo = new MutationObserver(() => {
-        // Wait out the first frames of the blast (the busiest moment of the intro) before the
-        // headline starts, so the two never compete for the same frames.
-        if (root.classList.contains("intro-reveal") || !root.classList.contains("intro-pending")) { mo.disconnect(); setTimeout(play, 260); }
+  // Only decorate homepage section headings when they enter view.
+  const heads = document.querySelectorAll("main > section h2");
+  if (heads.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          splitWords(entry.target);
+          observer.unobserve(entry.target);
+        }
       });
-      mo.observe(root, { attributes: true, attributeFilter: ["class"] });
-    } else {
-      play();
-    }
-  }
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("fx-in"); io.unobserve(e.target); } });
     }, { threshold: 0.35 });
-    heads.forEach((h) => io.observe(h));
-  } else {
-    heads.forEach((h) => h.classList.add("fx-in"));
+    heads.forEach((heading) => observer.observe(heading));
   }
 
   // ---- Scroll progress bar + parallax ----
