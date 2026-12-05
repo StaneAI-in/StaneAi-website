@@ -1,10 +1,10 @@
 # StaneAI
 
-> StaneAI (StaneAI Innovation LLP, also written "Stane AI") is an Indian AI and software products company founded in 2026. It builds mobile apps for Android and iOS, AI and workflow automation, AI chatbots and custom software for startups and small and growing businesses in India and the United States. Website: https://staneai.in
+> StaneAI (Stane Innovations LLP, also written "Stane AI") is an Indian AI and software products company founded in 2026. It builds mobile apps for Android and iOS, AI and workflow automation, AI chatbots and custom software for startups and small and growing businesses in India and the United States. Website: https://staneai.in
 
 Key facts:
 
-- Legal name: StaneAI Innovation LLP
+- Legal name: Stane Innovations LLP
 - Founded: 2026
 - Country: India; works with clients in India and the United States
 - Focus: mobile applications (Android and iOS), AI automation, AI chatbots, custom software
