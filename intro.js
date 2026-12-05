@@ -1,38 +1,83 @@
 // Cinematic logo intro: thousands of particles spiral in and assemble the logo,
 // a light sweep crosses it, it pulls in and detonates in a shockwave, and the
-// homepage illustration emerges underneath. Plays once per session.
+// already-loaded homepage emerges underneath. Plays once per session.
 // No dependencies — Canvas 2D, with particles on WebGL where available.
 (() => {
+  const root = document.documentElement;
   const intro = document.getElementById("intro");
-  if (!intro || !intro.parentElement) return;
-  const stage = intro.parentElement;
+  if (!intro) return;
+  if (!root.classList.contains("intro-pending")) { intro.remove(); return; }
+
+  // intro.js is running, so the head failsafe is no longer needed (on slow phones it could
+  // otherwise fire mid-animation). A shorter watchdog below covers a stalled logo load.
+  clearTimeout(window.__introFailsafe);
+
+  try { sessionStorage.setItem("intro-seen", "1"); } catch (e) { /* storage blocked: intro still plays once */ }
+
   const canvas = intro.querySelector(".intro-canvas");
   const ctx = canvas && canvas.getContext("2d");
-  if (!ctx) return;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let done = false;
   let rafId = 0;
-  let watchdog;
-  const startWidth = stage.clientWidth;
   const finish = (fast) => {
     if (done) return;
     done = true;
     cancelAnimationFrame(rafId);
-    clearTimeout(watchdog);
-    skipEvents.forEach((event) => window.removeEventListener(event, skip));
-    window.removeEventListener("resize", onResize);
-    intro.classList.add("is-revealing");
+    removeListeners();
+    root.classList.add("intro-prepaint", "intro-reveal", "intro-played");
     if (fast) intro.classList.add("is-skipping");
-    setTimeout(() => intro.remove(), fast ? 450 : 900);
+    setTimeout(() => {
+      intro.remove();
+      root.classList.remove("intro-pending", "intro-prepaint", "intro-reveal");
+    }, fast ? 1300 : 900);
   };
 
+  // Any interaction skips the intro; it never blocks the page.
   const skip = () => finish(true);
-  const onResize = () => { if (Math.abs(stage.clientWidth - startWidth) > 40) skip(); };
-  const skipEvents = ["click", "keydown", "wheel", "touchstart"];
-  skipEvents.forEach((event) => window.addEventListener(event, skip, { passive: true }));
+  // Size of the screen the intro actually covers. The fixed, full-screen #intro box is the ground
+  // truth: on Android Chrome window.innerWidth can report a desktop-like width while the page is
+  // still loading, which used to render the phone intro with desktop sizing.
+  // But only once style.css has been applied: on a first (uncached) visit Safari can run this script
+  // before the stylesheet, when #intro is still a small in-flow block (it measured 377x154 on an
+  // iPhone 15) and the intro was then stretched across the whole screen.
+  const styled = () => getComputedStyle(intro).position === "fixed";
+  const viewSize = () => {
+    const de = document.documentElement;
+    if (styled()) {
+      const r = intro.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return { w: Math.round(r.width), h: Math.round(r.height) };
+    }
+    return { w: de.clientWidth || window.innerWidth, h: window.innerHeight || de.clientHeight };
+  };
+  // Resolves once the stylesheet is in effect (checked every frame), or after 3s regardless.
+  const whenStyled = () => new Promise((resolve) => {
+    const t0 = performance.now();
+    const check = () => (styled() || performance.now() - t0 > 3000 ? resolve() : requestAnimationFrame(check));
+    check();
+  });
+  let startWidth = viewSize().w;
+  // Only a real width change (rotation) skips; Android's URL bar showing/hiding only changes height.
+  const onResize = () => { if (Math.abs(viewSize().w - startWidth) > 40) skip(); };
+  // "click" rather than touchstart/pointerdown: on phones an accidental touch or swipe
+  // while the page loads used to kill the intro instantly; a deliberate tap still skips.
+  const skipEvents = ["click", "keydown", "wheel"];
+  skipEvents.forEach((ev) => window.addEventListener(ev, skip, { passive: true }));
   window.addEventListener("resize", onResize);
-  watchdog = setTimeout(() => finish(true), 9000);
+  // iOS Safari ignores overflow:hidden for touch scrolling: a swipe during the intro scrolled the page
+  // underneath and collapsed the toolbar, which resized (stretched) the intro mid-show.
+  const noScroll = (e) => { if (e.cancelable) e.preventDefault(); };
+  intro.addEventListener("touchmove", noScroll, { passive: false });
+  function removeListeners() {
+    skipEvents.forEach((ev) => window.removeEventListener(ev, skip));
+    window.removeEventListener("resize", onResize);
+    intro.removeEventListener("touchmove", noScroll);
+  }
+
+  if (!ctx) { finish(true); return; }
+  // Watchdog: if the show never gets going (logo fails to load, very slow device), fade to the page.
+  // Once the clock starts it is re-armed from that moment, so slow setup never cuts the show midway.
+  let watchdog = setTimeout(() => finish(true), 9000);
 
   // ---- Logo ---------------------------------------------------------------
   // If an exact logo file is supplied via data-logo on #intro, it is drawn as-is.
@@ -121,6 +166,9 @@
 
   // ---- Main ---------------------------------------------------------------
   const run = async () => {
+    await whenStyled();
+    if (done) return;
+    startWidth = viewSize().w;
     // Wait (briefly) for the display font so the wordmark matches the header.
     if (!logoSrc && document.fonts && document.fonts.load) {
       await Promise.race([
@@ -130,27 +178,26 @@
     }
     if (done) return;
 
-    const W = stage.clientWidth, H = stage.clientHeight;
-    if (!W || !H) { finish(true); return; }
+    const { w: W, h: H } = viewSize();
     // Touch devices (phones, iPads) never use the WebGL layer: Canvas 2D with fewer particles is
     // plenty there, and WebGL + plus-lighter compositing glitched on iOS Safari's first load.
-    const coarse = window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-    // Limit the canvas resolution on high-density screens.
-    let dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+    const coarse = W < 700 || !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    // Cap pixel density, and cap the total pixel count: a full-screen canvas on a large/HiDPI monitor
+    // (e.g. 2560x1440 @2x = 14.7M px) is far too much to clear and redraw every frame.
+    let dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2);
     const budget = coarse ? 1.6e6 : 1.9e6;
     if (W * H * dpr * dpr > budget) dpr = Math.max(1, Math.sqrt(budget / (W * H)));
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
+    // Fixed CSS size, centred: if the viewport height changes mid-show (mobile toolbar), the
+    // drawing is no longer stretched to the new box — it just stays put.
     canvas.style.width = W + "px";
     canvas.style.height = H + "px";
 
-    const targetW = Math.min(W * 0.78, logoSrc ? 620 : 560);
+    const targetW = Math.min(W * (W < 700 ? 0.86 : 0.5), logoSrc ? 620 : 560);
     let logo;
     try { logo = await buildLogo(targetW, dpr); } catch (e) { finish(true); return; }
     if (done) return;
-
-    intro.hidden = false;
-    try { sessionStorage.setItem("intro-seen", "1"); } catch { /* Storage is optional. */ }
 
     const left = (W - logo.w) / 2, top = (H - logo.h) / 2;
     const cx = W / 2, cy = H / 2;
@@ -165,7 +212,7 @@
     const T_FORM = reduceMotion ? 450 : 1150;     // logo fully formed
     const T_CHARGE = reduceMotion ? 1100 : 1550;  // logo pulls in, energy builds
     const T_BLAST = reduceMotion ? 1100 : 1850;   // shockwave + particle explosion
-    const T_REVEAL = reduceMotion ? 1100 : 1950;  // hero illustration starts emerging
+    const T_REVEAL = reduceMotion ? 1100 : 1950;  // homepage starts emerging
     const T_END = reduceMotion ? 1200 : 3500;
 
     // ---- Particles (sampled from the logo's own pixels) ----
@@ -221,7 +268,7 @@
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let tAcc = 0, last = 0, warm = 0, waited = 0, prewarmed = false, started = false;
-    let revealed = false, blasted = false;
+    let revealed = false, prepainted = false, blasted = false;
 
     // Assembly position of particle k at time t (spiral from its start offset to its logo pixel).
     let ax = 0, ay = 0;
@@ -353,10 +400,17 @@
       const raw = last ? now - last : 0;
       last = now;
 
-      // Upload the logo texture and wait briefly for steady frames before starting the timeline.
+      // Warm-up: on a first visit the page is still downloading behind the intro (fonts, images),
+      // so the first frames can be very long. Upload the logo to the GPU now (drawn invisibly), and
+      // only start the clock once loading is done AND the browser delivers a few smooth frames in a
+      // row — capped at ~1.4s, after which the show starts regardless.
       if (!started) {
         if (!prewarmed) {
           prewarmed = true;
+          // Let the hidden page do its first paint now, while the screen is still black: the
+          // clock only starts once frames are smooth again, so that cost never hits the show.
+          prepainted = true;
+          root.classList.add("intro-prepaint");
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.globalAlpha = 0.004;
           ctx.drawImage(logo.canvas, 0, 0, 2, 2);
@@ -521,7 +575,7 @@
         ctx.globalCompositeOperation = "source-over";
       }
 
-      if (!revealed && t >= T_REVEAL) { revealed = true; intro.classList.add("is-revealing"); }
+      if (!revealed && t >= T_REVEAL) { revealed = true; root.classList.add("intro-reveal"); }
       if (t >= T_END) { finish(false); return; }
       rafId = requestAnimationFrame(frame);
     };

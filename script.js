@@ -68,32 +68,4 @@
   } else {
     counters.forEach(animateCounter);
   }
-
-  const intro = document.getElementById("intro");
-  if (!intro || location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  try {
-    if (sessionStorage.getItem("intro-seen")) return;
-  } catch {
-    return;
-  }
-
-  // Fetch the optional logo animation after the page has loaded and the illustration is in view.
-  const loadIntro = () => {
-    const script = document.createElement("script");
-    script.src = intro.dataset.script;
-    script.fetchPriority = "low";
-    document.head.appendChild(script);
-  };
-  const watchIntro = () => {
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        observer.disconnect();
-        loadIntro();
-      }
-    });
-    observer.observe(intro.parentElement);
-  };
-  if (document.readyState === "complete") watchIntro();
-  else window.addEventListener("load", watchIntro, { once: true });
 })();
