@@ -6,7 +6,14 @@
     <atom:link href="https://staneai.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides from StaneAI on mobile app development, AI automation, AI chatbots and building useful software products.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 10:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 18:00:00 +0530</lastBuildDate>
+    <item>
+      <title>Mobile app security checklist for businesses</title>
+      <link>https://staneai.in/blog/mobile-app-security-checklist/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/mobile-app-security-checklist/</guid>
+      <pubDate>Sat, 05 Dec 2026 18:00:00 +0530</pubDate>
+      <description>Login, data storage, APIs, payments, keys, store rules and India’s DPDP Act: a plain-language security checklist for before and after launch.</description>
+    </item>
     <item>
       <title>How to add AI features to your mobile app: a practical guide</title>
       <link>https://staneai.in/blog/add-ai-features-to-mobile-app/</link>
