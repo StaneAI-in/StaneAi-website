@@ -273,3 +273,16 @@ body{position:relative;overflow-x:clip}
 .calc p.calc-note:empty{display:none}
 .calc p.calc-disclaimer{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
 @media (max-width:640px){.calc{padding:18px}.calc-grid,.calc-results{grid-template-columns:1fr}}
+
+/* Inner-page motion (added by fx.js only, so content stays visible without JS or with reduced motion) */
+.fx .fx-r{opacity:0;transform:translate3d(0,18px,0);transition:opacity .65s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*70ms),transform .65s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*70ms)}
+.fx .fx-r.fx-in{opacity:1;transform:none}
+.post-card .post-more span{display:inline-block;transition:transform .25s ease}
+.post-card a:hover .post-more span,.post-card a:focus-visible .post-more span{transform:translateX(5px)}
+.toc a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s ease,color .2s}
+.toc a:hover,.toc a:focus-visible{background-size:100% 1px;color:var(--text)}
+.page-cta .button span{display:inline-block;transition:transform .25s ease}
+.page-cta .button:hover span{transform:translate(3px,-3px)}
+@keyframes calcBump{0%{transform:scale(.97);opacity:.55}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){.calc-bump{animation:calcBump .35s ease-out}}
+@media (prefers-reduced-motion:reduce){.post-card .post-more span,.toc a,.page-cta .button span{transition:none}}

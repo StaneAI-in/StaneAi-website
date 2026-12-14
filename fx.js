@@ -198,4 +198,30 @@
     }, { passive: true });
     btn.addEventListener("pointerleave", () => { c = null; btn.style.translate = ""; });
   });
+
+  // ---- Inner pages (guides, services, FAQ, tools): staggered intro, then reveal blocks on scroll ----
+  const wrap = document.querySelector("main.legal .legal-wrap");
+  if (wrap) {
+    const intro = [];
+    const later = [];
+    [...wrap.children].forEach((el) => {
+      if (el.matches("nav.breadcrumb, script")) return;
+      if (intro.length < 4 && !el.matches("h2, section, form, .table-wrap, ul.post-list")) { intro.push(el); return; }
+      if (el.matches("ul.post-list")) later.push(...el.children); else later.push(el);
+    });
+    intro.forEach((el, i) => { el.classList.add("fx-r"); el.style.setProperty("--d", i); });
+    requestAnimationFrame(() => requestAnimationFrame(() => intro.forEach((el) => el.classList.add("fx-in"))));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        let n = 0;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.style.setProperty("--d", Math.min(n++, 5));
+          entry.target.classList.add("fx-in");
+          io.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+      later.forEach((el) => { el.classList.add("fx-r"); io.observe(el); });
+    }
+  }
 })();

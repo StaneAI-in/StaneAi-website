@@ -103,6 +103,13 @@
     if (parseFloat(el.hours.value) > HOURS_PER_DAY) notes.push("Hours per day are capped at 8, a full working day.");
     if (inp.share === 0) notes.push("The automation share is 0%, so there is no saving.");
     el.note.textContent = notes.join(" ");
+    Array.prototype.forEach.call(document.querySelectorAll(".calc-tile"), function (t) {
+      var v = t.textContent;
+      if (t.getAttribute("data-v") !== null && t.getAttribute("data-v") !== v) {
+        t.classList.remove("calc-bump"); void t.offsetWidth; t.classList.add("calc-bump");
+      }
+      t.setAttribute("data-v", v);
+    });
 
     var body = [
       "Hi StaneAI,", "",
