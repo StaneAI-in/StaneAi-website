@@ -1,13 +1,15 @@
 # StaneAI
 
-> StaneAI (Stane Innovations LLP, also written "Stane AI") is an Indian AI and software products company founded in 2026. It builds mobile apps for Android and iOS, AI and workflow automation, AI chatbots and custom software for startups and small and growing businesses in India and the United States. Website: https://staneai.in
+> StaneAI (Stane Innovations LLP, also written "Stane AI") is an Indian AI automation and software company founded in 2026. Its main work is automating repetitive business tasks (data entry, enquiries, follow-ups, invoices, reports, first-line support) so businesses need fewer paid staff hours and can grow without adding headcount. It also builds AI chatbots, mobile apps for Android and iOS and custom software for startups and small and growing businesses in India and the United States. Website: https://staneai.in
 
 Key facts:
 
 - Legal name: Stane Innovations LLP
 - Founded: 2026
 - Country: India; works with clients in India and the United States
-- Focus: mobile applications (Android and iOS), AI automation, AI chatbots, custom software
+- Main focus: AI and workflow automation that reduces staffing and operating costs
+- Also: AI chatbots, mobile applications (Android and iOS), custom software
+- LinkedIn: https://www.linkedin.com/company/staneai/
 - Approach: product-led, AI-enabled, mobile-first; builds focused MVPs first, then improves them with real user feedback
 - Languages: English and Hindi
 - Contact: contact@staneai.in (new projects), support@staneai.in (support)
@@ -27,13 +29,15 @@ Key facts:
 
 ## Services
 
+- [AI & Workflow Automation](https://staneai.in/ai-automation/): main service — automating repetitive business tasks to cut staff hours and costs
+- [AI automation savings calculator](https://staneai.in/ai-automation-savings-calculator/): free tool to estimate what a repetitive task costs and what automation could save
 - [Mobile App Development](https://staneai.in/mobile-app-development/): Android and iOS apps, cross-platform (Flutter / React Native) and native, from MVP to launch
-- [AI & Workflow Automation](https://staneai.in/ai-automation/): automating repetitive business tasks with AI and integrations
 - [AI Chatbot Development](https://staneai.in/ai-chatbot-development/): customer-support and business chatbots built on company knowledge
 - [Software Development](https://staneai.in/software-development/): custom web software, dashboards and internal tools
 
 ## Guides
 
+- [How AI automation reduces employee costs](https://staneai.in/blog/reduce-employee-costs-with-ai-automation/): How AI automation reduces employee costs: where staff time goes, a worked ROI and payback example, best tasks to automate, hidden costs and rollout tips.
 - [15 AI automation ideas for small businesses in India](https://staneai.in/blog/ai-automation-ideas-small-business/): 15 practical AI automation ideas for small businesses in India, across sales, support, finance, operations, marketing and HR, with tools and effort for each.
 - [PWA vs native app: which is right for your business?](https://staneai.in/blog/pwa-vs-native-app/): PWA vs native app explained for business owners: what a progressive web app can do on Android and iOS, offline use, app stores, cost and a decision checklist.
 - [Payment gateway integration in your app: UPI, cards and wallets (India)](https://staneai.in/blog/payment-gateway-integration-app/): How payment gateway integration works in an Indian app: choosing a gateway, UPI, cards, autopay, refunds, webhooks, store billing rules and security.
