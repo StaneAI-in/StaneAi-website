@@ -48,8 +48,32 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# Meta AI, Amazon (Alexa / Rufus), DuckDuckGo AI, Mistral, You.com, Cohere
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
 # Everyone else
 User-agent: *
 Allow: /
 
 Sitemap: https://staneai.in/sitemap.xml
+
+# AI-readable summaries: https://staneai.in/llms.txt and https://staneai.in/llms-full.txt

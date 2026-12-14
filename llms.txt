@@ -17,6 +17,14 @@ Key facts:
 
 - [About StaneAI](https://staneai.in/about/): who we are, what we build, how we work, company details
 
+## Company pages
+
+- [StaneAI services](https://staneai.in/services/): Mobile apps, AI & workflow automation, AI chatbots and custom software, with a guide to which service you need
+- [How StaneAI works](https://staneai.in/how-we-work/): The Understand, Explore, Build, Improve process, deliverables, weekly demos, code and IP ownership, support after launch
+- [StaneAI FAQ](https://staneai.in/faq/): 30 answers about the company, services, pricing, timelines, ownership, AI data privacy and working with US clients
+- [AI and app development glossary](https://staneai.in/glossary/): 47 plain-language definitions: LLM, RAG, AI agent, MVP, Flutter, React Native, PWA, UPI, webhooks and more
+- [Contact StaneAI](https://staneai.in/contact/): Emails for projects and support, what to include in a first message and what happens next
+
 ## Services
 
 - [Mobile App Development](https://staneai.in/mobile-app-development/): Android and iOS apps, cross-platform (Flutter / React Native) and native, from MVP to launch
@@ -56,6 +64,7 @@ Key facts:
 
 ## Optional
 
+- [Full site text for AI assistants](https://staneai.in/llms-full.txt): every page and guide in one plain-text file
 - [Blog](https://staneai.in/blog/)
 - [Privacy Policy](https://staneai.in/privacy.html)
 - [Terms & Conditions](https://staneai.in/terms.html)
