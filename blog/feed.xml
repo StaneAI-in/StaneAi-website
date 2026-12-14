@@ -6,7 +6,63 @@
     <atom:link href="https://staneai.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides from StaneAI on mobile app development, AI automation, AI chatbots and building useful software products.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 18:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 18:00:00 +0530</lastBuildDate>
+    <item>
+      <title>15 AI automation ideas for small businesses in India</title>
+      <link>https://staneai.in/blog/ai-automation-ideas-small-business/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/ai-automation-ideas-small-business/</guid>
+      <pubDate>Tue, 15 Dec 2026 18:00:00 +0530</pubDate>
+      <description>15 practical AI automation ideas for small businesses in India, across sales, support, finance, operations, marketing and HR, with tools and effort for each.</description>
+    </item>
+    <item>
+      <title>PWA vs native app: which is right for your business?</title>
+      <link>https://staneai.in/blog/pwa-vs-native-app/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/pwa-vs-native-app/</guid>
+      <pubDate>Tue, 15 Dec 2026 10:00:00 +0530</pubDate>
+      <description>PWA vs native app explained for business owners: what a progressive web app can do on Android and iOS, offline use, app stores, cost and a decision checklist.</description>
+    </item>
+    <item>
+      <title>Payment gateway integration in your app: UPI, cards and wallets (India)</title>
+      <link>https://staneai.in/blog/payment-gateway-integration-app/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/payment-gateway-integration-app/</guid>
+      <pubDate>Mon, 14 Dec 2026 18:00:00 +0530</pubDate>
+      <description>How payment gateway integration works in an Indian app: choosing a gateway, UPI, cards, autopay, refunds, webhooks, store billing rules and security.</description>
+    </item>
+    <item>
+      <title>How to build a SaaS product: from idea to first paying customers</title>
+      <link>https://staneai.in/blog/saas-product-development-guide/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/saas-product-development-guide/</guid>
+      <pubDate>Mon, 14 Dec 2026 10:00:00 +0530</pubDate>
+      <description>A practical guide to SaaS product development: validate the problem, scope the MVP, choose the tech, set pricing, launch and track MRR and churn.</description>
+    </item>
+    <item>
+      <title>How to build an AI chatbot trained on your company documents</title>
+      <link>https://staneai.in/blog/ai-chatbot-company-documents/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/ai-chatbot-company-documents/</guid>
+      <pubDate>Sun, 13 Dec 2026 18:00:00 +0530</pubDate>
+      <description>How an AI chatbot on company documents works, in plain language: RAG step by step, preparing files, citations, access control, where to deploy, running costs.</description>
+    </item>
+    <item>
+      <title>E-commerce app development in India: features, cost and launch</title>
+      <link>https://staneai.in/blog/ecommerce-app-development-india/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/ecommerce-app-development-india/</guid>
+      <pubDate>Sun, 13 Dec 2026 10:00:00 +0530</pubDate>
+      <description>A plain-language guide to ecommerce app development in India: when you need an app, v1 features, UPI and COD payments, shipping, GST invoices, cost and launch.</description>
+    </item>
+    <item>
+      <title>What are AI agents? A practical guide for businesses</title>
+      <link>https://staneai.in/blog/ai-agents-for-business/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/ai-agents-for-business/</guid>
+      <pubDate>Sat, 12 Dec 2026 18:00:00 +0530</pubDate>
+      <description>What AI agents are, how they differ from chatbots and automation, real business use cases, guardrails, cost drivers and how to start with one narrow agent.</description>
+    </item>
+    <item>
+      <title>Mobile app UI/UX design: a guide for business owners</title>
+      <link>https://staneai.in/blog/mobile-app-ui-ux-design/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/mobile-app-ui-ux-design/</guid>
+      <pubDate>Sat, 12 Dec 2026 10:00:00 +0530</pubDate>
+      <description>Mobile app UI/UX design explained for business owners: the design process, Android vs iOS, accessibility, Indian-market needs and how to review designs.</description>
+    </item>
     <item>
       <title>Mobile app security checklist for businesses</title>
       <link>https://staneai.in/blog/mobile-app-security-checklist/</link>

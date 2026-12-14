@@ -26,6 +26,14 @@ Key facts:
 
 ## Guides
 
+- [15 AI automation ideas for small businesses in India](https://staneai.in/blog/ai-automation-ideas-small-business/): 15 practical AI automation ideas for small businesses in India, across sales, support, finance, operations, marketing and HR, with tools and effort for each.
+- [PWA vs native app: which is right for your business?](https://staneai.in/blog/pwa-vs-native-app/): PWA vs native app explained for business owners: what a progressive web app can do on Android and iOS, offline use, app stores, cost and a decision checklist.
+- [Payment gateway integration in your app: UPI, cards and wallets (India)](https://staneai.in/blog/payment-gateway-integration-app/): How payment gateway integration works in an Indian app: choosing a gateway, UPI, cards, autopay, refunds, webhooks, store billing rules and security.
+- [How to build a SaaS product: from idea to first paying customers](https://staneai.in/blog/saas-product-development-guide/): A practical guide to SaaS product development: validate the problem, scope the MVP, choose the tech, set pricing, launch and track MRR and churn.
+- [How to build an AI chatbot trained on your company documents](https://staneai.in/blog/ai-chatbot-company-documents/): How an AI chatbot on company documents works, in plain language: RAG step by step, preparing files, citations, access control, where to deploy, running costs.
+- [E-commerce app development in India: features, cost and launch](https://staneai.in/blog/ecommerce-app-development-india/): A plain-language guide to ecommerce app development in India: when you need an app, v1 features, UPI and COD payments, shipping, GST invoices, cost and launch.
+- [What are AI agents? A practical guide for businesses](https://staneai.in/blog/ai-agents-for-business/): What AI agents are, how they differ from chatbots and automation, real business use cases, guardrails, cost drivers and how to start with one narrow agent.
+- [Mobile app UI/UX design: a guide for business owners](https://staneai.in/blog/mobile-app-ui-ux-design/): Mobile app UI/UX design explained for business owners: the design process, Android vs iOS, accessibility, Indian-market needs and how to review designs.
 - [Mobile app development in India: the complete guide for businesses](https://staneai.in/blog/mobile-app-development-guide-india/): Everything to plan, build and launch an app in India: platforms, technology, MVP, cost, partners, payments, privacy and store launch.
 - [AI for business: the complete guide for Indian companies](https://staneai.in/blog/ai-for-business-guide-india/): Where AI helps and where it does not, build vs buy, privacy, accuracy, costs, ROI and a step-by-step plan to start.
 - [Mobile app security checklist for businesses](https://staneai.in/blog/mobile-app-security-checklist/): Login, data storage, APIs, payments, keys, store rules and India’s DPDP Act: a plain-language security checklist for before and after launch.
