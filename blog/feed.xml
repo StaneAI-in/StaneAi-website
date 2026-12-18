@@ -6,7 +6,28 @@
     <atom:link href="https://staneai.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides from StaneAI on mobile app development, AI automation, AI chatbots and building useful software products.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 21:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:00:00 +0530</lastBuildDate>
+    <item>
+      <title>How to automate lead follow-up (WhatsApp, email and CRM) so no enquiry goes cold</title>
+      <link>https://staneai.in/blog/automate-lead-follow-up/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/automate-lead-follow-up/</guid>
+      <pubDate>Fri, 18 Dec 2026 10:00:00 +0530</pubDate>
+      <description>How to automate lead follow-up on WhatsApp, email and CRM: capture every enquiry, qualify it with AI, reply instantly and follow up until the lead answers.</description>
+    </item>
+    <item>
+      <title>AI automation for accounts and finance teams in India</title>
+      <link>https://staneai.in/blog/ai-automation-for-accounts-finance/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/ai-automation-for-accounts-finance/</guid>
+      <pubDate>Thu, 17 Dec 2026 10:00:00 +0530</pubDate>
+      <description>How AI automation helps accounts teams in India with invoice processing, GST reconciliation, bank matching, payment reminders and MIS reports, done safely.</description>
+    </item>
+    <item>
+      <title>n8n vs Zapier vs Make vs custom code: which automation tool should your business use?</title>
+      <link>https://staneai.in/blog/n8n-vs-zapier-vs-make/</link>
+      <guid isPermaLink="true">https://staneai.in/blog/n8n-vs-zapier-vs-make/</guid>
+      <pubDate>Wed, 16 Dec 2026 10:00:00 +0530</pubDate>
+      <description>n8n vs Zapier vs Make vs custom code for Indian and US businesses: hosting, pricing models, data residency, cost at scale, and a checklist to choose well.</description>
+    </item>
     <item>
       <title>How AI automation reduces employee costs</title>
       <link>https://staneai.in/blog/reduce-employee-costs-with-ai-automation/</link>

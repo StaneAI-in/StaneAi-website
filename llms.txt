@@ -37,6 +37,9 @@ Key facts:
 
 ## Guides
 
+- [How to automate lead follow-up (WhatsApp, email and CRM) so no enquiry goes cold](https://staneai.in/blog/automate-lead-follow-up/): How to automate lead follow-up on WhatsApp, email and CRM: capture every enquiry, qualify it with AI, reply instantly and follow up until the lead answers.
+- [AI automation for accounts and finance teams in India](https://staneai.in/blog/ai-automation-for-accounts-finance/): How AI automation helps accounts teams in India with invoice processing, GST reconciliation, bank matching, payment reminders and MIS reports, done safely.
+- [n8n vs Zapier vs Make vs custom code: which automation tool should your business use?](https://staneai.in/blog/n8n-vs-zapier-vs-make/): n8n vs Zapier vs Make vs custom code for Indian and US businesses: hosting, pricing models, data residency, cost at scale, and a checklist to choose well.
 - [How AI automation reduces employee costs](https://staneai.in/blog/reduce-employee-costs-with-ai-automation/): How AI automation reduces employee costs: where staff time goes, a worked ROI and payback example, best tasks to automate, hidden costs and rollout tips.
 - [15 AI automation ideas for small businesses in India](https://staneai.in/blog/ai-automation-ideas-small-business/): 15 practical AI automation ideas for small businesses in India, across sales, support, finance, operations, marketing and HR, with tools and effort for each.
 - [PWA vs native app: which is right for your business?](https://staneai.in/blog/pwa-vs-native-app/): PWA vs native app explained for business owners: what a progressive web app can do on Android and iOS, offline use, app stores, cost and a decision checklist.
